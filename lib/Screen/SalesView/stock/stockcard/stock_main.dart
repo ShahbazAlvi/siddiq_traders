@@ -12,10 +12,10 @@ class StockMain extends StatefulWidget {
   const StockMain({super.key});
 
   @override
-  State<StockMain> createState() => _SalesDashboardState();
+  State<StockMain> createState() => _StockMainState();
 }
 
-class _SalesDashboardState extends State<StockMain> {
+class _StockMainState extends State<StockMain> {
   // Permissions
   bool canViewItem = false;
   bool canViewSalesInvoice = false;
@@ -108,11 +108,7 @@ class _SalesDashboardState extends State<StockMain> {
 
               const SizedBox(height: 28),
 
-              // 🔸 Functionalities Section
-              _buildSectionTitle("⚙️ Functionalities"),
-              const SizedBox(height: 14),
 
-              // 🔸 Reports Section
               _buildSectionTitle("📊 Reports"),
               const SizedBox(height: 14),
               _buildCardGrid([
@@ -125,87 +121,21 @@ class _SalesDashboardState extends State<StockMain> {
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const StockPositionScreen()));
                     },
                   ),
+                if(canViewItem)
+                  DashboardCard(
+                    icon: Icons.inventory_2,
+                    title: "List of Items",
+                    color: Colors.lightBlueAccent,
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ItemListScreen()));
+                    },
+                  ),
               ]),
 
               const SizedBox(height: 30),
 
 
 
-              const SizedBox(height: 14),
-              _buildCardGrid([
-                // DashboardCard(
-                //   icon: Icons.location_on_rounded,
-                //   title: "Sales Areas",
-                //   color: Colors.limeAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const SalesAreaScreen()));
-                //   },
-                // ),
-                // DashboardCard(
-                //   icon: Icons.category,
-                //   title: "Category Item",
-                //   color: Colors.orangeAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const CategoriesScreen()));
-                //   },
-                // ),
-                //
-                // DashboardCard(
-                //   icon: Icons.layers,
-                //   title: "Items Type ",
-                //   color: Colors.blueAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const ItemTypeScreen()));
-                //   },
-                // ),
-                // DashboardCard(
-                //   icon: Icons.straighten,
-                //   title: "Item Unit ",
-                //   color: Colors.tealAccent  ,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const ItemUnitScreen()));
-                //   },
-                // ),
-                if(canViewItem)
-                DashboardCard(
-                  icon: Icons.inventory_2,
-                  title: "List of Items",
-                  color: Colors.lightBlueAccent,
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const ItemListScreen()));
-                  },
-                ),
-                // DashboardCard(
-                //   icon: Icons.people,
-                //   title: "Define Customers",
-                //   color: Colors.pinkAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomersDefineScreen()));
-                //   },
-                // ),
-                // DashboardCard(
-                //   icon: Icons.person,
-                //   title: "Employee Information",
-                //   color: Colors.orangeAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const EmployeesScreen()));
-                //   },
-                // ),
-                // DashboardCard(
-                //   icon: Icons.local_shipping,
-                //   title: "Vehicle Information",
-                //   color: Colors.blueAccent,
-                //   onTap: () {},
-                // ),
-                // DashboardCard(
-                //   icon: Icons.store_rounded,
-                //   title: "Supplier",
-                //   color: Colors.tealAccent,
-                //   onTap: () {
-                //     Navigator.push(context, MaterialPageRoute(builder: (_) => const SupplierListScreen()));
-                //   },
-                // ),
-              ]),
 
               const SizedBox(height: 40),
             ],
